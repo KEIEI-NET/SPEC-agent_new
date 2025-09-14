@@ -183,13 +183,13 @@ MIT License - 詳細は [LICENSE](LICENSE) ファイルを参照
 ## 🔗 関連リンク
 
 - [Claude Code CLI](https://github.com/anthropic-ai/claude-code)
-- [プロジェクトホームページ](https://github.com/KEIEI-NET/spec-agent)
-- [問題報告](https://github.com/KEIEI-NET/spec-agent/issues)
-- [ディスカッション](https://github.com/KEIEI-NET/spec-agent/discussions)
+- [プロジェクトホームページ](https://github.com/KEIEI-NET/SPEC-agent_new)
+- [問題報告](https://github.com/KEIEI-NET/SPEC-agent_new/issues)
+- [ディスカッション](https://github.com/KEIEI-NET/SPEC-agent_new/discussions)
 
 ## 📞 サポート
 
-- **Issues**: [GitHub Issues](https://github.com/KEIEI-NET/spec-agent/issues)
+- **Issues**: [GitHub Issues](https://github.com/KEIEI-NET/SPEC-agent_new/issues)
 - **Email**: support@keiei.net
 - **Discord**: [Spec Agent Community](https://discord.gg/spec-agent)
 

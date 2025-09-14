@@ -1,115 +1,144 @@
 # CLAUDE.md
 
-このファイルは、このリポジトリでClaude Code (claude.ai/code)が作業する際のガイダンスを提供します。
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## プロジェクト概要
+## Project Overview
 
-Spec Agent Systemは、複数の専門AIエージェントを使用した日本語仕様書生成フレームワークです。6つの専門エージェントが協調して、構造化されたワークフローで包括的なソフトウェア仕様書を作成します。
+Spec Agent System is a comprehensive Japanese specification document generation framework using multiple specialized AI agents. Six expert agents collaborate through a structured workflow to create complete software specifications.
 
-## コマンド
+## Commands
 
-### インストールとセットアップ
+### Installation and Setup
 ```bash
-# エージェントシステムのインストール (Python 3.x必須)
+# Install agent system (Python 3.x required)
 python install.py
 
-# 代替インストール方法
+# Alternative installation methods
 ./install.sh   # Linux/macOS
 install.bat    # Windows
 
-# アンインストール
+# Uninstall
 python uninstall.py
 ```
 
-### エージェントの呼び出し
+### Testing and Validation
 ```bash
-# 新しいプロジェクトを開始
-@spec-master-agent プロジェクトを初期化してください
-
-# 要求分析
-@requirement-analyst-agent 要求を分析してください
-
-# システムアーキテクチャ設計
-@system-architect-agent アーキテクチャを設計してください
-
-# 実装仕様
-@implementation-spec-agent 実装仕様を作成してください
-
-# ドキュメント整形
-@technical-writer-agent ドキュメントを整形してください
-
-# 品質レビュー
-@qa-reviewer-agent 仕様書をレビューしてください
+# No built-in test suite - agents validate each other's output
+# Manual validation through qa-reviewer-agent
+@qa-reviewer-agent 仕様書の整合性をチェック
 ```
 
-## アーキテクチャ
-
-### エージェントシステム
-- **6つの専門エージェント**: 各エージェントが仕様作成の特定フェーズを担当
-- **連携ルール**: `coordination_rules.yaml`でワークフロー管理を定義
-- **進捗追跡**: `progress.md`と`todo.md`で管理
-
-### ワークフローフェーズ
-1. **要求分析** - 機能要求・非機能要求の収集
-2. **システム設計** - アーキテクチャとデータモデルの作成
-3. **実装仕様** - API、モジュール、標準の定義
-4. **ドキュメント整形** - フォーマットと一貫性の確保
-5. **品質レビュー** - 完全性と正確性の検証
-
-### 出力構造
-```
-specifications/
-├── requirement_spec.md     # 要求仕様書
-├── architecture_design.md  # システムアーキテクチャ
-├── data_model.md          # データベース設計
-├── implementation_spec.md  # 実装詳細
-├── api_spec.md            # API仕様
-├── test_spec.md           # テスト仕様
-├── coding_standards.md    # コーディング規約
-└── review_report.md       # 品質レビュー結果
-```
-
-## 主要ガイドライン
-
-### 言語規約
-- **ドキュメント**: 全仕様書は日本語
-- **コードコメント**: 国際互換性のため英語
-- **ユーザー対話**: 日本語優先、英語サポート
-- **エラーメッセージ**: バイリンガル（日本語主、英語副）
-
-### エージェント通信プロトコル
-- エージェントは構造化されたマークダウンファイルで通信
-- 各エージェントは処理前に入力を検証
-- 出力はエージェント定義ファイルの事前定義スキーマに準拠
-- 追跡には`progress.md`、タスク管理には`todo.md`を使用
-
-### 開発プラクティス
-- **アトミック操作**: 各エージェントアクションは自己完結的
-- **検証**: 入出力を常に検証
-- **進捗追跡**: progress.mdとtodo.mdを継続的に更新
-- **エラー回復**: エラーをprogress.mdに記録し、グレースフルリカバリを試行
-
-## クイックリファレンス
-
-### 新規プロジェクトの開始
-1. `@spec-master-agent`で初期化
-2. プロジェクト概要と制約を提供
-3. エージェントのプロンプトに従って要求を入力
-4. `specifications/`ディレクトリで生成された仕様書を確認
-
-### よく使うタスク
+### Agent Invocation
 ```bash
-# 完全な仕様書生成
+# Start new project
+@spec-master-agent プロジェクトを初期化
+
+# Phase-specific agents
+@requirement-analyst-agent 要求を分析
+@system-architect-agent アーキテクチャを設計
+@implementation-spec-agent 実装仕様を作成
+@technical-writer-agent ドキュメントを整形
+@qa-reviewer-agent 仕様書をレビュー
+```
+
+## Architecture
+
+### Agent System Structure
+The system consists of 6 specialized agents that work in a coordinated workflow:
+
+1. **spec-master-agent**: Orchestrates the entire process, manages `progress.md` and `todo.md`
+2. **requirement-analyst-agent**: Analyzes and documents requirements → `requirement_spec.md`
+3. **system-architect-agent**: Designs system architecture → `architecture_design.md`, `data_model.md`
+4. **implementation-spec-agent**: Creates implementation details → `implementation_spec.md`, `api_spec.md`, `test_spec.md`
+5. **technical-writer-agent**: Formats and standardizes all documents
+6. **qa-reviewer-agent**: Reviews and validates all specifications → `review_report.md`
+
+### Workflow Coordination
+The workflow is defined in `coordination_rules.yaml`:
+- Sequential phases: Requirements → Architecture → Implementation → Documentation → Review
+- Each agent can request support from others
+- Master agent handles escalations and conflicts
+- All agents update `progress.md` for tracking
+
+### Key Files and Directories
+```
+spec-agent/
+├── Agent Definitions (*.md files)
+│   └── Each contains role, workflow, and communication rules
+├── coordination_rules.yaml        # Workflow and escalation rules
+├── install.py                     # Secure installer with validation
+├── specifications/                # Generated output directory
+├── progress.md                    # Real-time progress tracking
+└── todo.md                       # Task management
+```
+
+### Inter-Agent Communication Protocol
+- Agents communicate through structured markdown files
+- Input validation required before processing
+- Output follows predefined schemas in agent definition files
+- Progress tracked in `progress.md`, tasks in `todo.md`
+- Conflicts escalated through levels: Agent → Master → User
+
+## Development Guidelines
+
+### Language Conventions
+- **Documentation**: Japanese for all specifications
+- **Code Comments**: English for international compatibility
+- **User Interaction**: Japanese primary, English supported
+- **Error Messages**: Bilingual (Japanese primary, English secondary)
+
+### Agent Development Practices
+- Each agent action must be atomic and self-contained
+- Always validate input/output against schemas
+- Update `progress.md` and `todo.md` continuously
+- Log errors to `progress.md` and attempt graceful recovery
+- Use structured markdown for all agent outputs
+
+### Customization Points
+- User-level: `~/.claude/agents/spec-agent/[agent-name].md`
+- Project-level: `./.claude/agents/[agent-name].md`
+- Workflow rules: `coordination_rules.yaml`
+
+## Common Workflows
+
+### Complete Specification Generation
+```bash
 @spec-master-agent ECサイトの仕様書を作成
+# Follow prompts through all phases
+# Check specifications/ for outputs
+```
 
-# 部分的な更新
+### Partial Updates
+```bash
+# Add new requirements
 @requirement-analyst-agent 新機能の要求を追加
 
-# 品質チェック
-@qa-reviewer-agent 全仕様書の整合性をチェック
+# Update architecture for new requirements
+@system-architect-agent アーキテクチャを更新
+
+# Regenerate specific documents
+@technical-writer-agent API仕様書を再生成
 ```
 
-### 統合ポイント
-- **バージョン管理**: フェーズ完了後に自動コミット
-- **CI/CD**: 仕様更新時にレビューをトリガー
-- **プロジェクト管理**: todo.mdを課題トラッカーと同期
+### Quality Assurance
+```bash
+# Full specification review
+@qa-reviewer-agent 全仕様書の整合性をチェック
+
+# Check specific documents
+@qa-reviewer-agent requirement_spec.mdとarchitecture_design.mdの整合性を確認
+```
+
+## Error Handling and Recovery
+
+### Common Issues
+- **Missing Dependencies**: Run `python install.py` to ensure all files are present
+- **Permission Errors**: Check write permissions for `specifications/` directory
+- **Agent Communication Failures**: Check `progress.md` for error logs
+- **Specification Conflicts**: Master agent will escalate to user for resolution
+
+### Recovery Procedures
+1. Check `progress.md` for last successful step
+2. Review `todo.md` for pending tasks
+3. Re-run failed agent with specific instructions
+4. Use `@qa-reviewer-agent` to validate recovered state
