@@ -2,7 +2,7 @@
 
 ## プロジェクト情報
 - 更新日時: [LAST_UPDATED]
-- バージョン: v2.0.0
+- バージョン: v2.1.0
 
 ## 優先度: 高 🔴
 - [ ] プロジェクト要求収集 @requirement-analyst-agent

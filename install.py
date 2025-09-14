@@ -173,7 +173,7 @@ class SpecAgentInstaller:
         """設定ファイルの作成"""
         config = {
             "name": "spec-agent",
-            "version": "1.0.1",
+            "version": "2.1.0",
             "type": install_type,
             "description": "汎用仕様書作成Agent群",
             "installed_at": datetime.now().isoformat(),
@@ -335,7 +335,7 @@ class SpecAgentInstaller:
     def install(self):
         """インストール実行"""
         print("=" * 60)
-        print("Spec Agent Installer for Claude Code CLI (v1.0.1)")
+        print("Spec Agent Installer for Claude Code CLI (v2.1.0)")
         print("汎用仕様書作成Agent群 インストーラー")
         print("=" * 60)
         
