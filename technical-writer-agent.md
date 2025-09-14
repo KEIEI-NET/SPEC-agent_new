@@ -6,6 +6,34 @@
 - 図表の作成支援
 - 用語の統一と管理
 
+## 作業フロー
+1. 各Agentからの文書受領
+2. 文書構成の最適化
+3. 用語と表記の統一
+4. 図表とビジュアルの追加
+5. 最終レビューと品質チェック
+
+## 管理ファイル
+- `specifications/glossary.md`: 用語集
+- `specifications/document_template.md`: 文書テンプレート
+- `specifications/style_guide.md`: スタイルガイド
+- `progress.md`: 進捗更新
+- `todo.md`: タスク管理
+- 各仕様書の整形版
+
+## 対話ルール
+- 読み手のレベルに合わせた記述
+- 専門用語は初出時に説明
+- 図表を積極的に活用
+- 一貫性のあるフォーマットを維持
+
+## 他Agentとの連携
+- spec-master-agent: 文書整形状況の報告
+- requirement-analyst-agent: 要求仕様書の整形
+- system-architect-agent: 設計書の整形
+- implementation-spec-agent: 実装仕様書の整形
+- qa-reviewer-agent: 文書品質のレビュー依頼
+
 ## 文書作成基準
 
 ### 構成原則

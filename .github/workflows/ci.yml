@@ -1,0 +1,260 @@
+name: CI - 継続的統合
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: プロジェクト検証
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: チェックアウト
+      uses: actions/checkout@v3
+      
+    - name: Python セットアップ
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+        
+    - name: 依存関係インストール
+      run: |
+        python -m pip install --upgrade pip
+        pip install pyyaml
+        
+    - name: ファイル構造チェック
+      run: |
+        echo "=== ファイル構造チェック ==="
+        required_files=(
+          "install.py"
+          "uninstall.py"
+          "coordination_rules.yaml"
+          "spec-master-agent.md"
+          "requirement-analyst-agent.md"
+          "system-architect-agent.md"
+          "implementation-spec-agent.md"
+          "technical-writer-agent.md"
+          "qa-reviewer-agent.md"
+          "README.md"
+          "CLAUDE.md"
+          "INSTALLATION.md"
+        )
+        
+        missing_files=()
+        for file in "${required_files[@]}"; do
+          if [ ! -f "$file" ]; then
+            echo "❌ Missing: $file"
+            missing_files+=("$file")
+          else
+            echo "✅ Found: $file"
+          fi
+        done
+        
+        if [ ${#missing_files[@]} -gt 0 ]; then
+          echo "Error: Missing files detected"
+          exit 1
+        fi
+        
+    - name: YAML構文チェック
+      run: |
+        echo "=== YAML構文チェック ==="
+        python -c "
+import yaml
+import sys
+
+try:
+    with open('coordination_rules.yaml', 'r') as f:
+        data = yaml.safe_load(f)
+    print('✅ YAML構文: OK')
+    
+    # 必須キーの確認
+    if 'agent_coordination' not in data:
+        print('❌ agent_coordination キーが見つかりません')
+        sys.exit(1)
+    
+    if 'workflow' not in data['agent_coordination']:
+        print('❌ workflow キーが見つかりません')
+        sys.exit(1)
+        
+    print(f'✅ ワークフロー数: {len(data[\"agent_coordination\"][\"workflow\"])}')
+    
+except Exception as e:
+    print(f'❌ YAML解析エラー: {e}')
+    sys.exit(1)
+"
+        
+    - name: エージェント構造チェック
+      run: |
+        echo "=== エージェント構造チェック ==="
+        agents=(
+          "spec-master-agent.md"
+          "requirement-analyst-agent.md"
+          "system-architect-agent.md"
+          "implementation-spec-agent.md"
+          "technical-writer-agent.md"
+          "qa-reviewer-agent.md"
+        )
+        
+        for agent in "${agents[@]}"; do
+          echo "Checking $agent..."
+          if ! grep -q "## 役割" "$agent"; then
+            echo "❌ $agent: 役割セクションが見つかりません"
+            exit 1
+          fi
+          if ! grep -q "## 作業フロー" "$agent"; then
+            echo "❌ $agent: 作業フローセクションが見つかりません"
+            exit 1
+          fi
+          if ! grep -q "## 管理ファイル" "$agent"; then
+            echo "❌ $agent: 管理ファイルセクションが見つかりません"
+            exit 1
+          fi
+          echo "✅ $agent: OK"
+        done
+        
+    - name: 統合テスト実行
+      run: |
+        echo "=== 統合テスト実行 ==="
+        if [ -f "test_integration.py" ]; then
+          python test_integration.py
+        else
+          echo "⚠️ test_integration.py not found, running basic validation"
+          python validate_project.py
+        fi
+        
+    - name: テスト結果アップロード
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: test-results
+        path: |
+          test_results.json
+          *.log
+          
+  quality-check:
+    name: 品質チェック
+    runs-on: ubuntu-latest
+    needs: validate
+    
+    steps:
+    - name: チェックアウト
+      uses: actions/checkout@v3
+      
+    - name: リポジトリ名一貫性チェック
+      run: |
+        echo "=== リポジトリ名一貫性チェック ==="
+        old_name="github.com/KEIEI-NET/spec-agent"
+        new_name="SPEC-agent_new"
+        
+        files_to_check=(
+          "README.md"
+          "CHANGELOG.md"
+          "CONTRIBUTING.md"
+          "API_REFERENCE.md"
+          "INSTALLATION.md"
+          "manual.md"
+        )
+        
+        for file in "${files_to_check[@]}"; do
+          if [ -f "$file" ]; then
+            if grep -q "$old_name" "$file"; then
+              echo "❌ $file contains old repository name"
+              exit 1
+            else
+              echo "✅ $file: OK"
+            fi
+          fi
+        done
+        
+    - name: バージョン統一チェック
+      run: |
+        echo "=== バージョン統一チェック ==="
+        version="v2.0.0"
+        
+        files=(
+          "README.md"
+          "INSTALLATION.md"
+          "API_REFERENCE.md"
+          "CHANGELOG.md"
+          "CONTRIBUTING.md"
+          "manual.md"
+        )
+        
+        for file in "${files[@]}"; do
+          if [ -f "$file" ]; then
+            if grep -q "$version" "$file"; then
+              echo "✅ $file: version OK"
+            else
+              echo "⚠️ $file: version not found (non-critical)"
+            fi
+          fi
+        done
+        
+    - name: Discordリンクチェック
+      run: |
+        echo "=== Discordリンクチェック ==="
+        files=(
+          "README.md"
+          "INSTALLATION.md"
+          "CONTRIBUTING.md"
+          "manual.md"
+        )
+        
+        for file in "${files[@]}"; do
+          if [ -f "$file" ]; then
+            if grep -qi "discord" "$file"; then
+              echo "❌ $file contains Discord reference"
+              exit 1
+            else
+              echo "✅ $file: No Discord links"
+            fi
+          fi
+        done
+        
+  security-check:
+    name: セキュリティチェック
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: チェックアウト
+      uses: actions/checkout@v3
+      
+    - name: シークレット検出
+      run: |
+        echo "=== シークレット検出 ==="
+        # APIキー、トークン、パスワードのパターンチェック
+        patterns=(
+          "api[_-]?key"
+          "secret"
+          "password"
+          "token"
+          "private[_-]?key"
+        )
+        
+        found_secrets=false
+        for pattern in "${patterns[@]}"; do
+          if grep -ri "$pattern.*=.*['\"]" --include="*.py" --include="*.md" --include="*.yaml" .; then
+            echo "⚠️ Potential secret found with pattern: $pattern"
+            found_secrets=true
+          fi
+        done
+        
+        if [ "$found_secrets" = true ]; then
+          echo "⚠️ Warning: Potential secrets detected (review required)"
+        else
+          echo "✅ No obvious secrets detected"
+        fi
+        
+    - name: 依存関係チェック
+      run: |
+        echo "=== 依存関係チェック ==="
+        if [ -f "requirements.txt" ]; then
+          pip install safety
+          safety check --file requirements.txt || echo "⚠️ Some vulnerabilities found"
+        else
+          echo "ℹ️ No requirements.txt found"
+        fi

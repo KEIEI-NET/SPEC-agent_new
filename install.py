@@ -154,8 +154,8 @@ class SpecAgentInstaller:
         else:
             return Path.cwd() / ".claude" / "agents"
 
-    def backup_existing(self, install_path):
-        """既存インストールのバックアップ"""
+    def create_backup(self, install_path):
+        """既存インストールのバックアップ（create_backup関数として実装）"""
         if not install_path.exists():
             return True
         
@@ -374,7 +374,7 @@ class SpecAgentInstaller:
                 print("インストールをキャンセルしました。")
                 return False
             
-            if not self.backup_existing(install_path):
+            if not self.create_backup(install_path):
                 print("バックアップの作成に失敗しました。続行しますか？ (y/n): ")
                 if input().lower() != 'y':
                     return False

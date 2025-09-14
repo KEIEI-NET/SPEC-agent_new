@@ -65,6 +65,7 @@ graph TB
 - Node.js 14.0以上
 - npm または yarn
 - Claude Code CLI インストール済み
+- Python 3.7以上（テスト実行用）
 
 ### インストール
 
@@ -77,6 +78,16 @@ python install.py
 # または
 ./install.sh  # Linux/macOS
 install.bat   # Windows
+```
+
+### 統合テスト
+
+```bash
+# 統合テストの実行
+python test_integration.py
+# または
+./run_tests.sh  # Linux/macOS
+run_tests.bat   # Windows
 ```
 
 ### 基本的な使い方
@@ -191,7 +202,6 @@ MIT License - 詳細は [LICENSE](LICENSE) ファイルを参照
 
 - **Issues**: [GitHub Issues](https://github.com/KEIEI-NET/SPEC-agent_new/issues)
 - **Email**: support@keiei.net
-- **Discord**: [Spec Agent Community](https://discord.gg/spec-agent)
 
 ---
 

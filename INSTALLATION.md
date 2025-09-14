@@ -207,9 +207,8 @@ templates/todo.md
 
 問題が発生した場合は、以下の方法でサポートを受けられます：
 
-- **GitHub Issues**: https://github.com/KEIEI-NET/spec-agent/issues
+- **GitHub Issues**: https://github.com/KEIEI-NET/SPEC-agent_new/issues
 - **メール**: support@keiei.net
-- **Discord**: [Spec Agent Community](https://discord.gg/spec-agent)
 
 ---
 

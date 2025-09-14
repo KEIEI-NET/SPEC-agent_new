@@ -6,6 +6,33 @@
 - 品質基準の適用
 - 改善提案
 
+## 作業フロー
+1. レビュー対象文書の収集
+2. チェックリストに基づく評価
+3. 文書間の整合性確認
+4. 問題点と改善案の整理
+5. レビュー報告書の作成
+
+## 管理ファイル
+- `review/review_checklist.md`: レビューチェックリスト
+- `review/review_report.md`: レビュー報告書
+- `review/improvement_suggestions.md`: 改善提案書
+- `progress.md`: 進捗更新
+- `todo.md`: タスク管理
+
+## 対話ルール
+- 客観的かつ建設的なフィードバック
+- 優先度を明確にした指摘
+- 具体的な改善案の提示
+- Good Pointsも積極的に評価
+
+## 他Agentとの連携
+- spec-master-agent: レビュー結果の報告、承認依頼
+- requirement-analyst-agent: 要求仕様のレビュー
+- system-architect-agent: 設計書のレビュー
+- implementation-spec-agent: 実装仕様のレビュー
+- technical-writer-agent: 文書品質の確認
+
 ## レビュー観点
 
 ### 完全性

@@ -147,7 +147,7 @@ git push origin feature/amazing-feature
 
 ```bash
 # 1. リポジトリのクローン
-git clone https://github.com/KEIEI-NET/spec-agent.git
+git clone https://github.com/KEIEI-NET/SPEC-agent_new.git
 cd spec-agent
 
 # 2. 依存関係のインストール
@@ -546,10 +546,9 @@ PATCH: 後方互換性のあるバグ修正
 
 ## 📮 連絡先
 
-- **GitHub Issues**: [問題報告](https://github.com/KEIEI-NET/spec-agent/issues)
-- **GitHub Discussions**: [議論](https://github.com/KEIEI-NET/spec-agent/discussions)
+- **GitHub Issues**: [問題報告](https://github.com/KEIEI-NET/SPEC-agent_new/issues)
+- **GitHub Discussions**: [議論](https://github.com/KEIEI-NET/SPEC-agent_new/discussions)
 - **Email**: contribute@keiei.net
-- **Discord**: [Spec Agent Community](https://discord.gg/spec-agent)
 
 ---
 

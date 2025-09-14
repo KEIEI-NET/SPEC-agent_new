@@ -762,7 +762,7 @@ const results = await batch.execute();
 - [Usage Guide](USAGE.md) - 使用ガイド
 - [Installation](INSTALLATION.md) - インストール手順
 - [Contributing](CONTRIBUTING.md) - 開発参加方法
-- [GitHub API Docs](https://github.com/KEIEI-NET/spec-agent/wiki/API)
+- [GitHub API Docs](https://github.com/KEIEI-NET/SPEC-agent_new/wiki/API)
 
 ---
 

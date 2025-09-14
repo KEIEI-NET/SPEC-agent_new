@@ -244,7 +244,7 @@ v2.0.0 は後方互換性を保っているため、特別な移行作業は不�
 このプロジェクトは以下の貢献者の皆様によって支えられています：
 
 - **メンテナー**: KEIEI-NET Team
-- **コントリビューター**: [All Contributors](https://github.com/KEIEI-NET/spec-agent/graphs/contributors)
+- **コントリビューター**: [All Contributors](https://github.com/KEIEI-NET/SPEC-agent_new/graphs/contributors)
 
 貢献方法については [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
 
@@ -252,10 +252,10 @@ v2.0.0 は後方互換性を保っているため、特別な移行作業は不�
 
 ## リンク
 
-- [GitHub リポジトリ](https://github.com/KEIEI-NET/spec-agent)
-- [問題報告](https://github.com/KEIEI-NET/spec-agent/issues)
-- [リリースページ](https://github.com/KEIEI-NET/spec-agent/releases)
-- [プロジェクトボード](https://github.com/KEIEI-NET/spec-agent/projects)
+- [GitHub リポジトリ](https://github.com/KEIEI-NET/SPEC-agent_new)
+- [問題報告](https://github.com/KEIEI-NET/SPEC-agent_new/issues)
+- [リリースページ](https://github.com/KEIEI-NET/SPEC-agent_new/releases)
+- [プロジェクトボード](https://github.com/KEIEI-NET/SPEC-agent_new/projects)
 
 ---
 

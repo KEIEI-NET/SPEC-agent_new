@@ -1,6 +1,6 @@
 # Manual - 実践マニュアル
 
-*バージョン: v2.0.1*
+*バージョン: v2.0.0*
 *最終更新: 2025年01月25日 00:30 JST*
 
 # Spec Agent System 実践マニュアル
@@ -771,14 +771,13 @@ Claude (as technical-writer-agent): 確認しました。
 
 ### 🔗 関連リソース
 
-- [GitHub Repository](https://github.com/KEIEI-NET/spec-agent)
-- [Issue Tracker](https://github.com/KEIEI-NET/spec-agent/issues)
-- [Discord Community](https://discord.gg/spec-agent)
+- [GitHub Repository](https://github.com/KEIEI-NET/SPEC-agent_new)
+- [Issue Tracker](https://github.com/KEIEI-NET/SPEC-agent_new/issues)
 
 ---
 
 *最終更新: 2025年01月25日 00:30 JST*
-*バージョン: v2.0.1*
+*バージョン: v2.0.0*
 
 **更新履歴:**
 - v2.0.1 (2025年01月25日): 冗長部分削除、実践的内容への焦点化、他ドキュメントとの重複解消
